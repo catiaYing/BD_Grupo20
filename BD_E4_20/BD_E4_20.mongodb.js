@@ -12,7 +12,7 @@ use('bd020');
 
 // =====================================================
 // 1. Criação da coleção cartaz e validação do esquema
-// Elemento 1
+// Elemento 2
 // =====================================================
 
 db.createCollection("cartaz", {
