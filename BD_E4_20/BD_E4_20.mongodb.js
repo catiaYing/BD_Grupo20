@@ -223,7 +223,8 @@ db.cartaz.insertMany([
 // =====================================================
 
 // Comando mongoimport:
-
+// mongoimport --uri "mongodb://UTILIZADOR:PASSWORD@appserver.alunos.di.fc.ul.pt:27017/BD_GRUPO" 
+// --collection eventos --file BD_E4_eventos.json --jsonArray --drop
 
 
 // =====================================================
@@ -286,7 +287,10 @@ db.cartaz.aggregate([
 // Interrogação 3 - Elemento 3
 // A zona Bar Norte passou a chamar-se Bar do Lago.
 // Atualizar todos os eventos dessa zona.
-
+db.eventos.updateMany(
+    { zona: "Bar Norte" },
+    { $set: { zona: "Bar do Lago" } }
+);
 
 
 // Interrogação 4 - Elemento 4
@@ -294,4 +298,34 @@ db.cartaz.aggregate([
 // nas edições de 2026, com o valor total e o número de
 // pagamentos, por ordem decrescente do valor total.
 
-
+db.eventos.aggregate([
+    {
+        $match: {
+            tipo: "pagamento",
+            ano: 2026
+        }
+    },
+    {
+        $group: {
+            _id: "$titular",
+            valor_total: { $sum: "$valor" },
+            numero_pagamentos: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            valor_total: -1
+        }
+    },
+    {
+        $limit: 5
+    },
+    {
+        $project: {
+            _id: 0,
+            titular: "$_id",
+            valor_total: 1,
+            numero_pagamentos: 1
+        }
+    }
+]);
