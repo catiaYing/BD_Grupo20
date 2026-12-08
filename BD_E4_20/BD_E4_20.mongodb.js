@@ -15,7 +15,58 @@ use('bd020');
 // Elemento 1
 // =====================================================
 
-
+db.createCollection("cartaz", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["festival", "ano", "concertos"],
+            properties: {
+                festival: {
+                    bsonType: "string"
+                },
+                ano: {
+                    bsonType: "int"
+                },
+                concertos: {
+                    bsonType: "array",
+                    items: {
+                        bsonType: "object",
+                        required: ["data", "artista", "inicio", "fim"],
+                        properties: {
+                            data: {
+                                bsonType: "string"
+                            },
+                            artista: {
+                                bsonType: "object",
+                                required: ["nome", "genero", "tipo"],
+                                properties: {
+                                    nome: {
+                                        bsonType: "string"
+                                    },
+                                    genero: {
+                                        bsonType: "string"
+                                    },
+                                    tipo: {
+                                        bsonType: "string",
+                                        enum: ["artista", "grupo"]
+                                    }
+                                }
+                            },
+                            inicio: {
+                                bsonType: "string"
+                            },
+                            fim: {
+                                bsonType: "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    validationLevel: "strict",
+    validationAction: "error"
+});
 
 // =====================================================
 // 2. Inserção do cartaz do Festival Atlântico 2026
