@@ -7,6 +7,8 @@
 
 
 use('bd020');
+// Remover a coleção anterior para evitar duplicações
+db.cartaz.drop();
 
 
 
@@ -220,12 +222,10 @@ db.cartaz.insertMany([
 // =====================================================
 // 3. Importação do ficheiro BD_E4_eventos.json
 // Elemento 3
-// =====================================================
+// ====================================================
 
 // Comando mongoimport:
-// mongoimport --uri "mongodb://UTILIZADOR:PASSWORD@appserver.alunos.di.fc.ul.pt:27017/BD_GRUPO" 
-// --collection eventos --file BD_E4_eventos.json --jsonArray --drop
-
+// mongoimport --uri "mongodb://UTILIZADOR:PASSWORD@appserver.alunos.di.fc.ul.pt:27017/bd020" --collection eventos --file BD_E4_eventos.json --jsonArray --drop
 
 // =====================================================
 // 4. Interrogações
